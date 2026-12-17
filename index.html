@@ -1,140 +1,549 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>栩霆企業社｜杋東工程行｜霆柔工程行－高雄台南新建透天・老屋翻修・專業泥作・吊料搬運</title>
-  <meta name="description" content="栩霆企業社、杋東工程行、霆柔工程行聯營，專營高雄台南客製化新建透天厝、老屋全室翻修、專業泥作工程、建材吊料人工搬運輸送。免費到府丈量估價！">
-  <link rel="canonical" href="https://uenchuenpin-ship-it.github.io/web/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://uenchuenpin-ship-it.github.io/web/">
-  <meta property="og:title" content="栩霆企業社｜杋東工程行｜霆柔工程行－高雄台南新建透天・老屋翻修・專業泥作・吊料搬運">
-  <meta property="og:description" content="專營高雄、台南地區｜自有工班與專業搬運團隊直營，客製化新建透天、老屋翻修、專業泥作、建材吊料一條龍搞定！">
+  <meta name="description" content="栩霆企業社、杋東工程行、霆柔工程行，專營高雄、台南地區客製化新建透天厝、老屋全室翻修、專業泥作工程、建材吊料與人工搬運輸送。歡迎加官方 LINE 或來電免費場勘估價。" />
   <style>
     :root {
-      --primary: #1e3a8a;
-      --secondary: #d97706;
-      --dark: #1f2937;
-      --light: #f3f4f6;
-      --white: #ffffff;
+      --primary: #1e293b;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --line-green: #06c755;
+      --line-hover: #05b34c;
+      --fb-blue: #1877f2;
+      --fb-hover: #1464ce;
+      --bg-light: #f8fafc;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border: #e2e8f0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; }
-    body { color: var(--dark); line-height: 1.6; background-color: var(--white); }
-    a { text-decoration: none; color: inherit; }
-    
-    /* 導覽列 */
-    header { background: var(--primary); color: var(--white); padding: 15px 5%; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-    .logo { font-size: 1.25rem; font-weight: bold; letter-spacing: 1px; }
-    .nav-links { display: flex; gap: 15px; font-size: 0.95rem; margin-top: 5px; }
-    .nav-links a:hover { color: #fcd34d; }
 
-    /* 主視覺區 */
-    .hero { background: linear-gradient(rgba(30, 58, 138, 0.88), rgba(17, 24, 39, 0.92)), #1e3a8a; color: var(--white); text-align: center; padding: 70px 5%; }
-    .hero .badges { display: inline-block; background: var(--secondary); padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.95rem; margin-bottom: 15px; }
-    .hero h1 { font-size: 2.1rem; margin-bottom: 15px; line-height: 1.3; }
-    .hero p { font-size: 1.1rem; max-width: 800px; margin: 0 auto 25px; color: #e5e7eb; }
-    .cta-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-    .btn { padding: 12px 24px; border-radius: 8px; font-weight: bold; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; cursor: pointer; border: none; }
-    .btn-orange { background: var(--secondary); color: var(--white); }
-    .btn-orange:hover { background: #b45309; }
-    .btn-green { background: #06c755; color: var(--white); }
-    .btn-green:hover { background: #05a546; }
-    .btn-blue { background: #1877f2; color: var(--white); }
-    .btn-blue:hover { background: #145dbf; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      line-height: 1.65;
+      background-color: #ffffff;
+      padding-bottom: 70px;
+    }
+
+    /* 導覽列 */
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand-title span {
+      color: #fbbf24;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #fbbf24;
+    }
+
+    /* 主視覺 Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.90));
+      color: #fff;
+      padding: 72px 20px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid #fbbf24;
+      color: #fde68a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      margin-bottom: 30px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: transform 0.15s, background-color 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-line {
+      background: var(--line-green);
+      color: #fff;
+    }
+
+    .btn-line:hover {
+      background: var(--line-hover);
+    }
+
+    .btn-fb {
+      background: var(--fb-blue);
+      color: #fff;
+    }
+
+    .btn-fb:hover {
+      background: var(--fb-hover);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
 
     /* 通用區塊 */
-    section { padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
-    .bg-gray { background-color: var(--light); max-width: 100%; }
-    .bg-gray > .inner { max-width: 1200px; margin: 0 auto; }
-    .section-title { text-align: center; margin-bottom: 40px; }
-    .section-title h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 10px; }
-    .section-title p { color: #4b5563; }
+    section {
+      padding: 64px 20px;
+    }
 
-    /* 卡片網格 */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .card { background: var(--white); border: 1px solid #e5e7eb; border-radius: 10px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    .card h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.25rem; }
-    .card ul { padding-left: 20px; color: #374151; }
-    .card ul li { margin-bottom: 8px; }
+    .bg-light {
+      background-color: var(--bg-light);
+    }
 
-    /* 實績展示卡片 */
-    .project-tag { display: inline-block; background: #dbeafe; color: var(--primary); font-size: 0.85rem; font-weight: bold; padding: 4px 10px; border-radius: 5px; margin-bottom: 10px; }
-    .project-card h4 { font-size: 1.15rem; margin-bottom: 8px; color: var(--dark); }
-    .project-banner { width: 100%; height: 130px; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; border-radius: 8px; margin-bottom: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; gap: 6px; }
-    .project-banner span.icon { font-size: 2rem; }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
 
-    /* 聯絡與表單 */
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
-    .contact-info p { margin-bottom: 12px; font-size: 1.05rem; }
-    .form-group { margin-bottom: 15px; }
-    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; }
-    .form-status { display: none; margin-top: 15px; padding: 12px; border-radius: 6px; font-weight: bold; text-align: center; }
-    .form-status.success { display: block; background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
-    .form-status.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
-    .share-box { margin-top: 18px; padding: 12px; background: #eff6ff; border: 1px dashed #93c5fd; border-radius: 8px; font-size: 0.92rem; }
-    .share-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .share-input { flex: 1; min-width: 180px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; font-size: 0.9rem; color: #1e3a8a; }
-    .btn-copy { padding: 8px 14px; background: var(--primary); color: #ffffff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
-    .btn-copy:hover { background: #172554; }
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
 
-    /* 頁尾與懸浮按鈕 */
-    footer { background: #111827; color: #9ca3af; text-align: center; padding: 30px 5% 80px; font-size: 0.9rem; }
-    .floating-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--white); box-shadow: 0 -2px 10px rgba(0,0,0,0.15); display: flex; justify-content: space-around; padding: 10px; z-index: 200; }
-    .floating-bar a { flex: 1; text-align: center; padding: 8px 5px; margin: 0 4px; border-radius: 6px; font-weight: bold; font-size: 0.9rem; color: var(--white); }
-    @media (min-width: 768px) { .floating-bar { display: none; } footer { padding-bottom: 30px; } }
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* 網格卡片 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .service-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .service-list li {
+      padding: 6px 0;
+      padding-left: 22px;
+      position: relative;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .service-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* 實績卡片 */
+    .project-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-banner {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: #fff;
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .project-banner .icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .project-banner .tag {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fbbf24;
+    }
+
+    .project-banner .sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .project-body {
+      padding: 22px;
+      flex: 1;
+    }
+
+    .project-body h4 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* 聯絡與表單區 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .contact-info-box p {
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .url-box {
+      background: var(--bg-light);
+      border: 1px dashed #94a3b8;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 18px;
+    }
+
+    .url-text {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--primary);
+      word-break: break-all;
+      margin: 6px 0 10px;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #334155;
+    }
+
+    /* 表單樣式 */
+    .form-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    .hidden-field {
+      display: none;
+    }
+
+    /* 頁尾 */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: #fbbf24;
+      text-decoration: none;
+    }
+
+    footer p {
+      margin-bottom: 8px;
+    }
+
+    /* 底部固定快捷列 */
+    .floating-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 999;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .floating-bar a {
+      text-align: center;
+      padding: 12px 4px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .f-call1 { background: #1e293b; }
+    .f-call2 { background: #d97706; }
+    .f-line  { background: #06c755; }
+    .f-fb    { background: #1877f2; }
   </style>
 </head>
 <body>
 
+  <!-- 頂部導覽 -->
   <header>
     <div class="nav-container">
-      <div class="logo"><a href="https://uenchuenpin-ship-it.github.io/web/">栩霆企業社｜杋東工程行｜霆柔工程行</a></div>
-      <nav class="nav-links">
-        <a href="#strength">客製化強項</a>
-        <a href="#teams">工程團隊</a>
-        <a href="#services">服務項目</a>
-        <a href="#projects">工程實績</a>
-        <a href="#contact">免費場勘估價</a>
+      <a href="#" class="brand-title">栩霆企業社<span>｜</span>杋東工程行<span>｜</span>霆柔工程行</a>
+      <nav>
+        <ul>
+          <li><a href="#strengths">客製化強項</a></li>
+          <li><a href="#teams">工程團隊</a></li>
+          <li><a href="#services">服務項目</a></li>
+          <li><a href="#projects">工程實績</a></li>
+          <li><a href="#contact">免費場勘估價</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <div class="hero">
-    <div class="badges">栩霆企業社 • 杋東工程行 • 霆柔工程行</div>
-    <h1>客製化新建透天・老屋全室翻修<br>紮實泥作・建材吊料輸送</h1>
-    <p>專營高雄、台南地區｜自有工班與專業搬運團隊直營，從進料、施工到完工一條龍搞定！</p>
-    <div class="cta-group">
-      <a href="tel:0985915000" class="btn btn-orange">📞 專線一：0985-915-000 謝先生</a>
-      <a href="tel:0907263997" class="btn btn-orange">📞 專線二：0907-263-997 陳小姐</a>
-      <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" class="btn btn-blue">📘 霆柔工程行 FB 粉專</a>
-      <a href="#contact" class="btn btn-green">💬 線上預約免費丈量估價</a>
-    </div>
-  </div>
-
-  <section id="strength">
-    <div class="section-title">
-      <h2>我們的核心強項：完全客製化工程規劃</h2>
-      <p>不套用制式公版，依照您的土地條件、家庭成員需求與預算量身打造</p>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>🏠 新建透天厝｜客製化規劃興建</h3>
-        <p>從土地丈量、動線格局討論、外觀造型到內部建材選用，完全依屋主需求<strong>量身客製化規劃</strong>。無論是三代同堂孝親房、雙車庫面寬、大露台或工作室需求，從基礎開挖、鋼筋混凝土結構到泥作細部完工，一條龍為您圓夢蓋好宅。</p>
-      </div>
-      <div class="card">
-        <h3>🔨 老屋翻修｜客製化格局與機能重塑</h3>
-        <p>針對老舊透天或公寓痛點，提供<strong>一對一客製化翻修規劃</strong>。包含格局動線重新調整、壁癌抓漏根治、水電管線全室更新、浴室乾濕分離與外牆防水拉皮，把有限預算花在最關鍵的地方，讓老房子變身舒適新居。</p>
+  <!-- 主視覺區 -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">栩霆企業社 • 杋東工程行 • 霆柔工程行</div>
+      <h1>客製化新建透天・老屋全室翻修<br />紮實泥作・建材吊料輸送</h1>
+      <p>專營高雄、台南地區｜自有工班與專業搬運團隊直營，從進料、施工到完工一條龍搞定！</p>
+      <div class="cta-group">
+        <a href="https://lin.ee/9lUOh3A" target="_blank" rel="noopener noreferrer" class="btn btn-line">💬 加入官方 LINE 線上估價</a>
+        <a href="tel:0985915000" class="btn btn-primary">📞 專線一：0985-915-000 謝先生</a>
+        <a href="tel:0907263997" class="btn btn-primary">📞 專線二：0907-263-997 陳小姐</a>
+        <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" class="btn btn-fb">📘 霆柔工程行 FB 粉專</a>
+        <a href="#booking-form" class="btn btn-outline">📝 填寫線上預約表單</a>
       </div>
     </div>
   </section>
 
-  <div class="bg-gray" id="teams">
-    <section class="inner">
-      <div class="section-title">
+  <!-- 核心強項 -->
+  <section id="strengths">
+    <div class="container">
+      <div class="section-header">
+        <h2>我們的核心強項：完全客製化工程規劃</h2>
+        <p>不套用制式公版，依照您的土地條件、家庭成員需求與預算量身打造</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🏠 新建透天厝｜客製化規劃興建</h3>
+          <p>從土地丈量、動線格局討論、外觀造型到內部建材選用，完全依屋主需求<strong>量身客製化規劃</strong>。無論是三代同堂孝親房、雙車庫面寬、大露台或工作室需求，從基礎開挖、鋼筋混凝土結構到泥作細部完工，一條龍為您圓夢蓋好宅。</p>
+        </div>
+        <div class="card">
+          <h3>🔨 老屋翻修｜客製化格局與機能重塑</h3>
+          <p>針對老舊透天或公寓痛點，提供<strong>一對一客製化翻修規劃</strong>。包含格局動線重新調整、壁癌抓漏根治、水電管線全室更新、浴室乾濕分離與外牆防水拉皮，把有限預算花在最關鍵的地方，讓老房子變身舒適新居。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三大團隊聯營 -->
+  <section id="teams" class="bg-light">
+    <div class="container">
+      <div class="section-header">
         <h2>三大專業工程團隊聯營</h2>
         <p>工班人力充裕、分工細膩，從進料搬運、結構新建到細部翻修一站式完成</p>
       </div>
@@ -152,61 +561,65 @@
           <p>老屋客製化翻新改造、拆除清運、建材吊料人工輸送與水電修繕整合，打造安心居所。</p>
         </div>
       </div>
-    </section>
-  </div>
-
-  <section id="services">
-    <div class="section-title">
-      <h2>專業施工與工程服務項目</h2>
-      <p>從物料進場搬運、打底粉光到結構新建，一條龍工程團隊為您服務</p>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>1. 客製化新建透天厝</h3>
-        <ul>
-          <li>依家庭需求與預算客製化格局規劃</li>
-          <li>自地自建基礎開挖、鋼筋綁紮模板</li>
-          <li>透天厝結構體興建與泥作粗胚細作</li>
-          <li>全棟防水工程（基礎、窗框、屋頂）</li>
-          <li>圍牆、車庫地坪及庭園排水工程</li>
-        </ul>
+  </section>
+
+  <!-- 服務項目 -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>專業施工與工程服務項目</h2>
+        <p>從物料進場搬運、打底粉光到結構新建，一條龍工程團隊為您服務</p>
       </div>
-      <div class="card">
-        <h3>2. 客製化老屋全室翻修</h3>
-        <ul>
-          <li>舊屋格局重整與動線客製化規劃</li>
-          <li>舊屋拆除清運、壁癌刨除見底處理</li>
-          <li>浴室、廚房打除重做與乾濕分離</li>
-          <li>全室水電管線重拉、冷熱水管更新</li>
-          <li>外牆拉皮翻新、頂樓防水隔熱工程</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>3. 專業泥作工程</h3>
-        <ul>
-          <li>紅磚隔間砌牆、RC結構灌漿</li>
-          <li>牆面與地面水泥砂漿打底、粉光</li>
-          <li>地坪抓洩水坡度（浴室/陽台/頂樓）</li>
-          <li>地磚、壁磚、大理石及大板磚貼作</li>
-          <li>門窗框立框與坎縫防水填實</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>4. 泥作工程吊料・人工搬運輸送</h3>
-        <ul>
-          <li>黑砂、紅磚、水泥袋吊掛與人工搬運上樓</li>
-          <li>磁磚黏著劑（益膠泥）、填縫劑物料輸送</li>
-          <li>各尺寸地磚、壁磚、大板磚小心人工進料</li>
-          <li>無電梯公寓、窄巷透天建材人工接力搬運</li>
-          <li>配合泥作工期準時進料、公設動線防護</li>
-        </ul>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. 客製化新建透天厝</h3>
+          <ul class="service-list">
+            <li>依家庭需求與預算客製化格局規劃</li>
+            <li>自地自建基礎開挖、鋼筋綁紮模板</li>
+            <li>透天厝結構體興建與泥作粗胚細作</li>
+            <li>全棟防水工程（基礎、窗框、屋頂）</li>
+            <li>圍牆、車庫地坪及庭園排水工程</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. 客製化老屋全室翻修</h3>
+          <ul class="service-list">
+            <li>舊屋格局重整與動線客製化規劃</li>
+            <li>舊屋拆除清運、壁癌刨除見底處理</li>
+            <li>浴室、廚房打除重做與乾濕分離</li>
+            <li>全室水電管線重拉、冷熱水管更新</li>
+            <li>外牆拉皮翻新、頂樓防水隔熱工程</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. 專業泥作工程</h3>
+          <ul class="service-list">
+            <li>紅磚隔間砌牆、RC結構灌漿</li>
+            <li>牆面與地面水泥砂漿打底、粉光</li>
+            <li>地坪抓洩水坡度（浴室/陽台/頂樓）</li>
+            <li>地磚、壁磚、大理石及大板磚貼作</li>
+            <li>門窗框立框與坎縫防水填實</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4. 泥作工程吊料・人工搬運輸送</h3>
+          <ul class="service-list">
+            <li>黑砂、紅磚、水泥袋吊掛與人工搬運上樓</li>
+            <li>磁磚黏著劑（益膠泥）、填縫劑物料輸送</li>
+            <li>各尺寸地磚、壁磚、大板磚小心人工進料</li>
+            <li>無電梯公寓、窄巷透天建材人工接力搬運</li>
+            <li>配合泥作工期準時進料、公設動線防護</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="bg-gray">
-    <section class="inner">
-      <div class="section-title">
+  <!-- 四大堅持 -->
+  <section class="bg-light">
+    <div class="container">
+      <div class="section-header">
         <h2>老闆的四大施工堅持</h2>
         <p>蓋房子與修房子是一輩子的事，我們把每一間都當成自己要住的來做</p>
       </div>
@@ -228,108 +641,156 @@
           <p>浴室與頂樓防水層完工皆進行蓄水測試確認不漏水，完工提供工程保固，找得到人最安心。</p>
         </div>
       </div>
-    </section>
-  </div>
-
-  <section id="projects">
-    <div class="section-title">
-      <h2>近期完工實績紀錄</h2>
-      <p>歡迎前往「霆柔工程行」Facebook 粉專瀏覽完整施工相簿與最新工程動態</p>
-    </div>
-    <div class="grid-3">
-      <div class="card project-card">
-        <div class="project-banner"><span class="icon">🏗️</span><span>自地自建新建透天</span></div>
-        <span class="project-tag">客製化新建透天實績</span>
-        <h4>自地自建透天厝｜基礎鋼筋結構與泵浦灌漿</h4>
-        <p>依屋主需求客製化格局規劃，高密度鋼筋綁紮、水電套管預埋與混凝土泵浦車精準灌漿，結構穩固紮實。</p>
-      </div>
-      <div class="card project-card">
-        <div class="project-banner"><span class="icon">🚚</span><span>建材吊料人工搬運</span></div>
-        <span class="project-tag">泥作吊料搬運實績</span>
-        <h4>紅磚・黑砂・水泥・黏著劑吊料與人工輸送</h4>
-        <p>自有專業搬運團隊，使用專用推車穩妥運送紅磚、水泥及黏著劑進場，效率高且不損壞建材與工地動線。</p>
-      </div>
-      <div class="card project-card">
-        <div class="project-banner"><span class="icon">🧱</span><span>老師傅專業泥作</span></div>
-        <span class="project-tag">專業泥作工程實績</span>
-        <h4>紅磚隔間砌牆・管線配設與泥作打底</h4>
-        <p>老師傅精準放樣拉線砌築紅磚牆，水泥砂漿飽滿紮實，配合衛浴管線與結構穩固施工。</p>
-      </div>
-      <div class="card project-card">
-        <div class="project-banner"><span class="icon">💧</span><span>頂樓全面抗裂防水</span></div>
-        <span class="project-tag">頂樓防水工程實績</span>
-        <h4>頂樓地坪全面防水・抗裂玻纖網多道塗佈</h4>
-        <p>徹底清潔素地並滿鋪抗裂玻璃纖維網，搭配高彈性防水塗料與女兒牆立面加強包覆，根治頂樓滲漏問題。</p>
-      </div>
-      <div class="card project-card">
-        <div class="project-banner"><span class="icon">🚿</span><span>浴室翻新乾濕分離</span></div>
-        <span class="project-tag">浴室翻新完工實績</span>
-        <h4>浴室打除見底・三道防水試水與乾濕分離</h4>
-        <p>老舊浴室徹底翻新，管線更新、多道防水蓄水測試不漏水再貼磚，搭配乾濕分離拉門與全新衛浴設備。</p>
-      </div>
-      <div class="card project-card">
-        <div class="project-banner"><span class="icon">🏡</span><span>老屋全室翻新拉皮</span></div>
-        <span class="project-tag">客製化老屋翻修</span>
-        <h4>老屋全室翻新｜防水抓漏與格局重塑</h4>
-        <p>客製化調整動線，全棟外牆防水拉皮、頂樓隔熱處理、全室泥作整平貼磚與水電更新。</p>
-      </div>
-    </div>
-    <div style="text-align: center; margin-top: 35px;">
-      <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" class="btn btn-blue">📘 前往「霆柔工程行」Facebook 粉專瀏覽完整施工相簿</a>
     </div>
   </section>
 
-  <div class="bg-gray" id="contact">
-    <section class="inner">
-      <div class="section-title">
-        <h2>免費現場丈量・工程規劃與吊料搬運諮詢</h2>
-        <p>歡迎直接來電洽談、私訊粉專，或填寫表單預約免費到府場勘估價</p>
+  <!-- 完工實績 -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2>近期完工實績紀錄</h2>
+        <p>歡迎前往「霆柔工程行」Facebook 粉專瀏覽完整施工相簿與最新工程動態</p>
       </div>
-      <div class="contact-grid">
-        <div class="card contact-info">
-          <h3>直接聯繫我們洽談</h3>
-          <p><strong>承攬單位：</strong>栩霆企業社 / 杋東工程行 / 霆柔工程行</p>
-          <p><strong>專營強項：</strong>新建透天厝客製化規劃、老屋翻修客製化規劃、專業泥作工程、建材吊料人工搬運</p>
-          <p><strong>服務地區：</strong>高雄市全區、台南市全區（茄萣、湖內、路竹、岡山、仁德、歸仁及周邊皆可快速到場）</p>
-          <p><strong>連絡專線與粉專（點擊直接聯繫）：</strong></p>
-          <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
-            <a href="tel:0985915000" class="btn btn-orange" style="justify-content:center;">📞 專線一：0985-915-000 謝先生</a>
-            <a href="tel:0907263997" class="btn btn-orange" style="justify-content:center;">📞 專線二：0907-263-997 陳小姐</a>
-            <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" class="btn btn-blue" style="justify-content:center;">📘 霆柔工程行 Facebook 粉絲專頁</a>
+      <div class="grid-3">
+        <div class="project-card">
+          <div class="project-banner">
+            <span class="icon">🏗</span>
+            <div class="tag">自地自建新建透天</div>
+            <div class="sub">客製化新建透天實績</div>
           </div>
-          <div class="share-box">
-            <strong>🔗 官方網站正式網址（歡迎分享給親友）：</strong>
-            <div class="share-row">
-              <input type="text" id="siteUrlInput" class="share-input" value="https://uenchuenpin-ship-it.github.io/web/" readonly>
-              <button type="button" class="btn-copy" onclick="copySiteUrl()">複製網址</button>
-            </div>
+          <div class="project-body">
+            <h4>自地自建透天厝｜基礎鋼筋結構與泵浦灌漿</h4>
+            <p>依屋主需求客製化格局規劃，高密度鋼筋綁紮、水電套管預埋與混凝土泵浦車精準灌漿，結構穩固紮實。</p>
           </div>
         </div>
 
-        <div class="card">
-          <h3>線上預約免費場勘</h3>
-          <form id="bookingForm" name="engineering-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-            <input type="hidden" name="form-name" value="engineering-booking">
-            <input type="hidden" name="_subject" value="【工程網站新預約】客戶線上預約免費丈量估價">
-            <input type="hidden" name="來源網站" value="https://uenchuenpin-ship-it.github.io/web/">
-            <p style="display:none;">
-              <label>Don’t fill this out if you're human: <input name="bot-field"></label>
-            </p>
-            <div class="form-group">
-              <label>您的稱呼 *</label>
-              <input type="text" name="客戶稱呼" required placeholder="例如：王先生 / 林小姐">
+        <div class="project-card">
+          <div class="project-banner">
+            <span class="icon">🚚</span>
+            <div class="tag">建材吊料人工搬運</div>
+            <div class="sub">泥作吊料搬運實績</div>
+          </div>
+          <div class="project-body">
+            <h4>紅磚・黑砂・水泥・黏著劑吊料與人工輸送</h4>
+            <p>自有專業搬運團隊，使用專用推車穩妥運送紅磚、水泥及黏著劑進場，效率高且不損壞建材與工地動線。</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-banner">
+            <span class="icon">🧱</span>
+            <div class="tag">老師傅專業泥作</div>
+            <div class="sub">專業泥作工程實績</div>
+          </div>
+          <div class="project-body">
+            <h4>紅磚隔間砌牆・管線配設與泥作打底</h4>
+            <p>老師傅精準放樣拉線砌築紅磚牆，水泥砂漿飽滿紮實，配合衛浴管線與結構穩固施工。</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-banner">
+            <span class="icon">💧</span>
+            <div class="tag">頂樓全面抗裂防水</div>
+            <div class="sub">頂樓防水工程實績</div>
+          </div>
+          <div class="project-body">
+            <h4>頂樓地坪全面防水・抗裂玻纖網多道塗佈</h4>
+            <p>徹底清潔素地並滿鋪抗裂玻璃纖維網，搭配高彈性防水塗料與女兒牆立面加強包覆，根治頂樓滲漏問題。</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-banner">
+            <span class="icon">🚿</span>
+            <div class="tag">浴室翻新乾濕分離</div>
+            <div class="sub">浴室翻新完工實績</div>
+          </div>
+          <div class="project-body">
+            <h4>浴室打除見底・三道防水試水與乾濕分離</h4>
+            <p>老舊浴室徹底翻新，管線更新、多道防水蓄水測試不漏水再貼磚，搭配乾濕分離拉門與全新衛浴設備。</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-banner">
+            <span class="icon">🏡</span>
+            <div class="tag">老屋全室翻新拉皮</div>
+            <div class="sub">客製化老屋翻修</div>
+          </div>
+          <div class="project-body">
+            <h4>老屋全室翻新｜防水抓漏與格局重塑</h4>
+            <p>客製化調整動線，全棟外牆防水拉皮、頂樓隔熱處理、全室泥作整平貼磚與水電更新。</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 36px;">
+        <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" class="btn btn-fb">📘 前往「霆柔工程行」Facebook 粉專瀏覽完整施工相簿</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 聯絡與預約表單 -->
+  <section id="contact" class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>免費現場丈量・工程規劃與吊料搬運諮詢</h2>
+        <p>歡迎直接加官方 LINE、來電洽談、私訊粉專，或填寫表單預約免費到府場勘估價</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- 左側聯絡資訊 -->
+        <div class="contact-info-box">
+          <h3 style="margin-bottom: 16px; color: var(--primary);">直接聯繫我們洽談</h3>
+          <p><strong>承攬單位：</strong>栩霆企業社 / 杋東工程行 / 霆柔工程行</p>
+          <p><strong>專營強項：</strong>新建透天厝客製化規劃、老屋翻修客製化規劃、專業泥作工程、建材吊料人工搬運</p>
+          <p><strong>服務地區：</strong>高雄市全區、台南市全區（茄萣、湖內、路竹、岡山、仁德、歸仁及周邊皆可快速到場）</p>
+          <p><strong>連絡專線、官方 LINE 與粉專（點擊直接聯繫）：</strong></p>
+
+          <div class="contact-buttons">
+            <a href="https://lin.ee/9lUOh3A" target="_blank" rel="noopener noreferrer" class="btn btn-line">💬 官方 LINE 一鍵加好友線上估價</a>
+            <a href="tel:0985915000" class="btn btn-primary">📞 專線一：0985-915-000 謝先生</a>
+            <a href="tel:0907263997" class="btn btn-primary">📞 專線二：0907-263-997 陳小姐</a>
+            <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" class="btn btn-fb">📘 霆柔工程行 Facebook 粉絲專頁</a>
+          </div>
+
+          <div class="url-box">
+            <strong>🔗 官方網站正式網址（歡迎分享給親友）：</strong>
+            <div id="siteUrl" class="url-text">https://uenchuenpin-ship-it.github.io/web/</div>
+            <button type="button" class="copy-btn" onclick="copyWebsiteUrl()">複製網址</button>
+            <span id="copyTip" style="margin-left: 8px; color: #059669; font-size: 0.88rem; font-weight: 700;"></span>
+          </div>
+        </div>
+
+        <!-- 右側線上預約表單 -->
+        <div id="booking-form" class="form-box">
+          <h3 style="margin-bottom: 16px; color: var(--primary);">線上預約免費場勘</h3>
+          <form action="https://formsubmit.co/uenchuenpin@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="【官網新預約】客戶預約免費丈量估價" />
+            <input type="hidden" name="_captcha" value="false" />
+            <div class="hidden-field">
+              <label>Don't fill this out if you're human: <input name="_honey" /></label>
             </div>
+
             <div class="form-group">
-              <label>聯絡電話或 LINE ID *</label>
-              <input type="text" name="聯絡電話或LINE" required placeholder="請輸入您的手機號碼或 LINE ID">
+              <label for="name">您的稱呼 *</label>
+              <input type="text" id="name" name="稱呼" required placeholder="例如：王先生 / 林小姐" />
             </div>
+
             <div class="form-group">
-              <label>施工地點（區域）*</label>
-              <input type="text" name="施工地點" required placeholder="例如：高雄市茄萣區 / 台南市仁德區">
+              <label for="phone">聯絡電話或 LINE ID *</label>
+              <input type="text" id="phone" name="聯絡方式" required placeholder="例如：0912-345-678" />
             </div>
+
             <div class="form-group">
-              <label>工程需求類型 *</label>
-              <select name="工程需求類型" required>
+              <label for="location">施工地點（區域）*</label>
+              <input type="text" id="location" name="施工地點" required placeholder="例如：高雄市茄萣區 / 台南市仁德區" />
+            </div>
+
+            <div class="form-group">
+              <label for="type">工程需求類型 *</label>
+              <select id="type" name="工程需求類型" required>
                 <option value="新建透天厝（客製化規劃）">新建透天厝（客製化規劃）</option>
                 <option value="老屋全室翻修（客製化規劃）">老屋全室翻修（客製化規劃）</option>
                 <option value="專業泥作工程（砌磚/粉光/貼磚）">專業泥作工程（砌磚/粉光/貼磚）</option>
@@ -338,87 +799,50 @@
                 <option value="其他工程統包">其他工程統包</option>
               </select>
             </div>
+
             <div class="form-group">
-              <label>工程簡述（坪數、樓層高度、搬運數量或客製化需求）</label>
-              <textarea name="工程簡述" rows="3" placeholder="請簡述您的現場狀況或需求..."></textarea>
+              <label for="desc">工程簡述（坪數、樓層高度、搬運數量或客製化需求）</label>
+              <textarea id="desc" name="工程簡述" rows="4" placeholder="請簡單說明您的施工或搬運需求，方便老闆提前為您評估..."></textarea>
             </div>
-            <button type="submit" id="submitBtn" class="btn btn-blue" style="width:100%; justify-content:center;">送出預約免費丈量與估價</button>
-            <div id="formStatus" class="form-status"></div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">送出預約免費丈量與估價</button>
           </form>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
+  <!-- 頁尾 -->
   <footer>
-    <p>© 2026 栩霆企業社 ｜ 杋東工程行 ｜ 霆柔工程行 版權所有</p>
-    <p style="margin-top:8px;">專營客製化新建透天厝・客製化老屋翻修・專業泥作工程・建材吊料人工輸送（高雄・台南）</p>
-    <p style="margin-top:5px;">專線一：0985-915-000 謝先生 ／ 專線二：0907-263-997 陳小姐 ／ <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" style="color:#60a5fa; text-decoration:underline;">霆柔工程行 Facebook 粉專</a></p>
-    <p style="margin-top:5px;">官方網站：<a href="https://uenchuenpin-ship-it.github.io/web/" style="color:#93c5fd; text-decoration:underline;">https://uenchuenpin-ship-it.github.io/web/</a></p>
+    <p><strong>© 2026 栩霆企業社 ｜ 杋東工程行 ｜ 霆柔工程行 版權所有</strong></p>
+    <p>專營客製化新建透天厝・客製化老屋翻修・專業泥作工程・建材吊料人工輸送（高雄・台南）</p>
+    <p>
+      專線一：<a href="tel:0985915000">0985-915-000 謝先生</a> ／
+      專線二：<a href="tel:0907263997">0907-263-997 陳小姐</a> ／
+      <a href="https://lin.ee/9lUOh3A" target="_blank" rel="noopener noreferrer">官方 LINE 線上估價</a> ／
+      <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer">霆柔工程行 Facebook 粉專</a>
+    </p>
+    <p>官方網站：<a href="https://uenchuenpin-ship-it.github.io/web/">https://uenchuenpin-ship-it.github.io/web/</a></p>
   </footer>
 
+  <!-- 手機底部固定快捷列 -->
   <div class="floating-bar">
-    <a href="tel:0985915000" style="background:#d97706;">📞 謝先生</a>
-    <a href="tel:0907263997" style="background:#b45309;">📞 陳小姐</a>
-    <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" style="background:#1877f2;">📘 FB粉專</a>
-    <a href="#contact" style="background:#06c755;">💬 估價</a>
+    <a href="tel:0985915000" class="f-call1">📞 謝先生</a>
+    <a href="tel:0907263997" class="f-call2">📞 陳小姐</a>
+    <a href="https://lin.ee/9lUOh3A" target="_blank" rel="noopener noreferrer" class="f-line">💬 官方LINE</a>
+    <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" class="f-fb">📘 FB粉專</a>
   </div>
 
   <script>
-    function copySiteUrl() {
-      const input = document.getElementById('siteUrlInput');
-      input.select();
-      input.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(input.value).then(() => {
-        alert('已複製官方網站網址：' + input.value);
-      }).catch(() => {
-        document.execCommand('copy');
-        alert('已複製官方網站網址：' + input.value);
+    function copyWebsiteUrl() {
+      const urlText = document.getElementById('siteUrl').innerText;
+      navigator.clipboard.writeText(urlText).then(function() {
+        document.getElementById('copyTip').innerText = '已複製網址！';
+        setTimeout(() => {
+          document.getElementById('copyTip').innerText = '';
+        }, 2500);
       });
     }
-
-    const form = document.getElementById('bookingForm');
-    const statusBox = document.getElementById('formStatus');
-    const submitBtn = document.getElementById('submitBtn');
-
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = '資料傳送中，請稍候...';
-
-      const formData = new FormData(form);
-      const urlEncodedData = new URLSearchParams(formData).toString();
-
-      try {
-        const netlifyReq = fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: urlEncodedData
-        });
-
-        const emailReq = fetch('https://formsubmit.co/ajax/uenchuenpin@gmail.com', {
-          method: 'POST',
-          headers: { 
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(Object.fromEntries(formData))
-        });
-
-        await Promise.allSettled([netlifyReq, emailReq]);
-
-        statusBox.className = 'form-status success';
-        statusBox.innerHTML = '✅ 預約資料已成功送出！我們將盡快與您聯繫，若急件也歡迎直接撥打 0985-915-000 謝先生。';
-        form.reset();
-      } catch (err) {
-        statusBox.className = 'form-status error';
-        statusBox.innerHTML = '⚠️ 網路連線異常，請直接撥打專線 0985-915-000 謝先生 / 0907-263-997 陳小姐 洽詢。';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = '送出預約免費丈量與估價';
-      }
-    });
   </script>
-
 </body>
 </html>
