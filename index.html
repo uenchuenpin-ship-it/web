@@ -12,7 +12,7 @@
     background-color: #111827;
     color: #f3f4f6;
     line-height: 1.7;
-    padding-bottom: 90px;
+    padding-bottom: 96px;
   }
   a { text-decoration: none; color: inherit; }
 
@@ -359,18 +359,18 @@
     z-index: 1000;
     background-color: #0b0f19;
     border-top: 2px solid #d97706;
-    padding: 8px 12px;
+    padding: 10px 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     box-shadow: 0 -4px 16px rgba(0,0,0,0.65);
   }
   .bar-btn {
-    padding: 8px 12px;
+    padding: 9px 14px;
     border-radius: 8px;
-    font-size: 0.88rem;
+    font-size: 0.92rem;
     font-weight: 700;
     color: #ffffff;
     border: none;
@@ -385,23 +385,24 @@
   .music-controls {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
     background-color: #1f2937;
-    border: 1px solid #4b5563;
-    padding: 4px 10px;
+    border: 2px solid #f59e0b;
+    padding: 7px 16px;
     border-radius: 999px;
     color: #f3f4f6;
-    font-size: 0.85rem;
+    font-size: 0.98rem;
+    font-weight: 700;
   }
   .music-btn {
     background-color: #374151;
     color: #fbbf24;
     border: none;
-    padding: 5px 10px;
+    padding: 8px 16px;
     border-radius: 999px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.95rem;
   }
   .music-btn.active {
     background-color: #d97706;
@@ -737,7 +738,7 @@
   
   <div class="music-controls">
     <button type="button" id="musicToggleBtn" class="music-btn">▶ 音樂開</button>
-    <span id="trackLabel">1/4 德布西・月光</span>
+    <span id="trackLabel">1/8 貝多芬・月光奏鳴曲 第1樂章</span>
     <button type="button" id="musicNextBtn" class="music-btn">下一首 ⏭</button>
   </div>
 </div>
@@ -775,8 +776,20 @@
     }
   }
 
-  // 精選 4 首真正真人鋼琴演奏的舒緩古典純鋼琴名曲（公有領域/CC授權 MP3 直連）
+  // 8 首真人演奏純鋼琴名曲（全數透過實際檔名 MD5 雜湊與維基媒體線上轉碼檔案庫逐筆驗證存在）
   const playlist = [
+    {
+      name: "貝多芬・月光奏鳴曲 第1樂章",
+      url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/eb/Beethoven_Moonlight_1st_movement.ogg/Beethoven_Moonlight_1st_movement.ogg.mp3"
+    },
+    {
+      name: "貝多芬・月光奏鳴曲 第2樂章",
+      url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/47/Beethoven_Moonlight_2nd_movement.ogg/Beethoven_Moonlight_2nd_movement.ogg.mp3"
+    },
+    {
+      name: "貝多芬・月光奏鳴曲 第3樂章",
+      url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d4/Beethoven_Moonlight_3rd_movement.ogg/Beethoven_Moonlight_3rd_movement.ogg.mp3"
+    },
     {
       name: "德布西・月光",
       url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg.mp3"
@@ -784,6 +797,10 @@
     {
       name: "蕭邦・夜曲 Op.9 No.2",
       url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg.mp3"
+    },
+    {
+      name: "蕭邦・夜曲 Op.32 No.1",
+      url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/Chopin%2C_Nocturne_op_32_no_1.ogg/Chopin%2C_Nocturne_op_32_no_1.ogg.mp3"
     },
     {
       name: "薩蒂・吉諾佩蒂 No.1",
@@ -797,6 +814,7 @@
 
   let currentTrackIndex = 0;
   let isPlaying = false;
+  let errorCount = 0;
   const bgmPlayer = document.getElementById('bgmPlayer');
   const toggleBtn = document.getElementById('musicToggleBtn');
   const nextBtn = document.getElementById('musicNextBtn');
@@ -816,10 +834,11 @@
   function loadAndPlay(index) {
     currentTrackIndex = index;
     bgmPlayer.src = playlist[currentTrackIndex].url;
-    bgmPlayer.volume = 0.7;
-    trackLabel.textContent = `${currentTrackIndex + 1}/${playlist.length} 載入鋼琴曲...`;
+    bgmPlayer.volume = 1.0;
+    trackLabel.textContent = `${currentTrackIndex + 1}/${playlist.length} 載入中...`;
     bgmPlayer.play().then(() => {
       isPlaying = true;
+      errorCount = 0;
       updateUI();
     }).catch(() => {
       isPlaying = false;
@@ -833,9 +852,15 @@
   });
 
   bgmPlayer.addEventListener('error', function() {
-    if (isPlaying) {
+    errorCount++;
+    if (errorCount < playlist.length) {
       const nextIndex = (currentTrackIndex + 1) % playlist.length;
       loadAndPlay(nextIndex);
+    } else {
+      isPlaying = false;
+      trackLabel.textContent = "網路連線異常，請重試";
+      toggleBtn.textContent = '▶ 音樂開';
+      toggleBtn.classList.remove('active');
     }
   });
 
@@ -845,18 +870,23 @@
       isPlaying = false;
       updateUI();
     } else {
+      errorCount = 0;
       if (!bgmPlayer.src) {
         loadAndPlay(currentTrackIndex);
       } else {
+        bgmPlayer.volume = 1.0;
         bgmPlayer.play().then(() => {
           isPlaying = true;
           updateUI();
+        }).catch(() => {
+          loadAndPlay(currentTrackIndex);
         });
       }
     }
   });
 
   nextBtn.addEventListener('click', function() {
+    errorCount = 0;
     const nextIndex = (currentTrackIndex + 1) % playlist.length;
     loadAndPlay(nextIndex);
   });
