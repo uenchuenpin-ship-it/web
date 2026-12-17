@@ -76,6 +76,7 @@
       display: flex;
       gap: 18px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     nav a {
@@ -88,6 +89,18 @@
 
     nav a:hover {
       color: #fbbf24;
+    }
+
+    .nav-line-btn {
+      background: var(--line-green);
+      color: #fff !important;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+    }
+
+    .nav-line-btn:hover {
+      background: var(--line-hover);
     }
 
     /* 主視覺 Hero */
@@ -232,7 +245,7 @@
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
     }
 
@@ -283,7 +296,7 @@
       font-weight: 800;
     }
 
-    /* 實績卡片 */
+    /* 實績卡片與真實照片 */
     .project-card {
       background: #fff;
       border: 1px solid var(--border);
@@ -294,45 +307,96 @@
       flex-direction: column;
     }
 
-    .project-banner {
-      background: linear-gradient(135deg, #1e293b, #334155);
+    .project-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      background-color: #1e293b;
+      overflow: hidden;
+    }
+
+    .project-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover .project-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .project-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #fbbf24;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .project-fb-cover {
+      height: 240px;
+      background: linear-gradient(135deg, #1877f2, #0f172a);
       color: #fff;
-      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
       text-align: center;
     }
 
-    .project-banner .icon {
-      font-size: 2.2rem;
-      display: block;
+    .project-fb-cover .icon {
+      font-size: 2.5rem;
       margin-bottom: 8px;
-    }
-
-    .project-banner .tag {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: #fbbf24;
-    }
-
-    .project-banner .sub {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-top: 4px;
     }
 
     .project-body {
       padding: 22px;
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .project-body h4 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       color: var(--primary);
       margin-bottom: 8px;
+      font-weight: 800;
     }
 
     .project-body p {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .project-highlights {
+      list-style: none;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .project-highlights li {
+      padding: 3px 0;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .project-highlights li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--accent);
+      font-weight: 900;
     }
 
     /* 聯絡與表單區 */
@@ -431,8 +495,14 @@
       box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
     }
 
-    .hidden-field {
-      display: none;
+    .line-booking-note {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
     }
 
     /* 頁尾 */
@@ -499,6 +569,7 @@
           <li><a href="#services">服務項目</a></li>
           <li><a href="#projects">工程實績</a></li>
           <li><a href="#contact">免費場勘估價</a></li>
+          <li><a href="https://lin.ee/9lUOh3A" target="_blank" rel="noopener noreferrer" class="nav-line-btn">💬 加官方 LINE</a></li>
         </ul>
       </nav>
     </div>
@@ -644,89 +715,119 @@
     </div>
   </section>
 
-  <!-- 完工實績 -->
+  <!-- 完工實績（5張真實現場照片 + 精準施工說明文字 + 1張粉專導流） -->
   <section id="projects">
     <div class="container">
       <div class="section-header">
         <h2>近期完工實績紀錄</h2>
-        <p>歡迎前往「霆柔工程行」Facebook 粉專瀏覽完整施工相簿與最新工程動態</p>
+        <p>真實工地現場第一線紀錄，更多完整工程相簿與最新動態請前往「霆柔工程行」Facebook 粉專</p>
       </div>
       <div class="grid-3">
+        <!-- 照片1：基礎開挖與柱筋地樑綁紮 -->
         <div class="project-card">
-          <div class="project-banner">
-            <span class="icon">🏗</span>
-            <div class="tag">自地自建新建透天</div>
-            <div class="sub">客製化新建透天實績</div>
+          <div class="project-img-wrap">
+            <img src="foundation.jpg" alt="自地自建新建透天基礎開挖與柱筋地樑綁紮" />
+            <span class="project-tag">🏗 自地自建新建透天</span>
           </div>
           <div class="project-body">
-            <h4>自地自建透天厝｜基礎鋼筋結構與泵浦灌漿</h4>
-            <p>依屋主需求客製化格局規劃，高密度鋼筋綁紮、水電套管預埋與混凝土泵浦車精準灌漿，結構穩固紮實。</p>
+            <div>
+              <h4>自地自建透天厝｜基礎放樣與柱筋地樑綁紮</h4>
+              <p>依屋主客製化格局放樣開挖，從地基鋼筋綁紮、柱筋定位到水電套管預埋，每道工序皆按圖精準施工，為住宅打下穩固耐震根基。</p>
+            </div>
+            <ul class="project-highlights">
+              <li>高密度鋼筋紮實綁紮，間距與搭接長度嚴格把關</li>
+              <li>模板組裝與水電管路同步預埋，結構一體成型</li>
+            </ul>
           </div>
         </div>
 
+        <!-- 照片2：紅磚與高分子水泥黏著劑吊料進場 -->
         <div class="project-card">
-          <div class="project-banner">
-            <span class="icon">🚚</span>
-            <div class="tag">建材吊料人工搬運</div>
-            <div class="sub">泥作吊料搬運實績</div>
+          <div class="project-img-wrap">
+            <img src="delivery.jpg" alt="紅磚與高分子磁磚黏著劑吊料人工搬運" />
+            <span class="project-tag">🚚 建材吊料人工搬運</span>
           </div>
           <div class="project-body">
-            <h4>紅磚・黑砂・水泥・黏著劑吊料與人工輸送</h4>
-            <p>自有專業搬運團隊，使用專用推車穩妥運送紅磚、水泥及黏著劑進場，效率高且不損壞建材與工地動線。</p>
+            <div>
+              <h4>紅磚・水泥・高分子黏著劑吊料與專業推車輸送</h4>
+              <p>自有專業搬運團隊配合工期準時進料，整棧紅磚與袋裝高分子磁磚黏著劑使用專用推車穩妥運送進場，大幅節省工班等候時間。</p>
+            </div>
+            <ul class="project-highlights">
+              <li>紅磚、黑砂、水泥、益膠泥一站式吊掛與分層搬運</li>
+              <li>專車穩妥輸送不損壞建材邊角，兼顧工地動線整潔</li>
+            </ul>
           </div>
         </div>
 
+        <!-- 照片3：衛浴隔間紅磚砌牆與管線配設 -->
         <div class="project-card">
-          <div class="project-banner">
-            <span class="icon">🧱</span>
-            <div class="tag">老師傅專業泥作</div>
-            <div class="sub">專業泥作工程實績</div>
+          <div class="project-img-wrap">
+            <img src="brickwork.jpg" alt="衛浴隔間紅磚砌牆與給排水管線配設" />
+            <span class="project-tag">🧱 老師傅專業泥作</span>
           </div>
           <div class="project-body">
-            <h4>紅磚隔間砌牆・管線配設與泥作打底</h4>
-            <p>老師傅精準放樣拉線砌築紅磚牆，水泥砂漿飽滿紮實，配合衛浴管線與結構穩固施工。</p>
+            <div>
+              <h4>衛浴隔間紅磚砌牆・給排水管線配設與打底</h4>
+              <p>經驗豐富泥作師傅拉線水平放樣砌築紅磚牆，水泥砂漿灰縫飽滿紮實，同步配合蹲式便器與冷熱水暗管定位，結構穩固不滲水。</p>
+            </div>
+            <ul class="project-highlights">
+              <li>拉線精準校對垂直與水平度，磚牆穩固不龜裂</li>
+              <li>水電管路開槽埋設與水泥砂漿填實同步完成</li>
+            </ul>
           </div>
         </div>
 
+        <!-- 照片4：頂樓全面抗裂玻纖網防水施工 -->
         <div class="project-card">
-          <div class="project-banner">
-            <span class="icon">💧</span>
-            <div class="tag">頂樓全面抗裂防水</div>
-            <div class="sub">頂樓防水工程實績</div>
+          <div class="project-img-wrap">
+            <img src="waterproof.jpg" alt="頂樓地坪全面防水與抗裂玻璃纖維網鋪設" />
+            <span class="project-tag">💧 頂樓全面抗裂防水</span>
           </div>
           <div class="project-body">
-            <h4>頂樓地坪全面防水・抗裂玻纖網多道塗佈</h4>
-            <p>徹底清潔素地並滿鋪抗裂玻璃纖維網，搭配高彈性防水塗料與女兒牆立面加強包覆，根治頂樓滲漏問題。</p>
+            <div>
+              <h4>頂樓地坪全面防水・抗裂玻纖網多道厚塗</h4>
+              <p>針對南部強烈日曬與豪雨考驗，先徹底清潔素地並滿鋪抗裂玻璃纖維網，再以高彈性防水塗料多道滾塗，並延伸包覆女兒牆立面根治滲漏。</p>
+            </div>
+            <ul class="project-highlights">
+              <li>全區滿鋪抗裂玻纖網，有效抵抗熱脹冷縮裂縫</li>
+              <li>地面至女兒牆轉角一體包覆，阻絕雨水滲入</li>
+            </ul>
           </div>
         </div>
 
+        <!-- 照片5：浴室翻新磁磚鋪貼與乾濕分離完工 -->
         <div class="project-card">
-          <div class="project-banner">
-            <span class="icon">🚿</span>
-            <div class="tag">浴室翻新乾濕分離</div>
-            <div class="sub">浴室翻新完工實績</div>
+          <div class="project-img-wrap">
+            <img src="bathroom.jpg" alt="浴室翻新磁磚鋪貼與乾濕分離拉門完工" />
+            <span class="project-tag">🚿 浴室翻新乾濕分離</span>
           </div>
           <div class="project-body">
-            <h4>浴室打除見底・三道防水試水與乾濕分離</h4>
-            <p>老舊浴室徹底翻新，管線更新、多道防水蓄水測試不漏水再貼磚，搭配乾濕分離拉門與全新衛浴設備。</p>
+            <div>
+              <h4>浴室全室翻新完工｜石紋磁磚鋪貼與乾濕分離</h4>
+              <p>老舊浴室徹底打除見底重做，管線全面更新並完成多道防水蓄水測試不漏水後，精心鋪貼止滑地磚與石紋壁磚，搭配乾濕分離拉門與全新衛浴。</p>
+            </div>
+            <ul class="project-highlights">
+              <li>地坪精準抓洩水坡度，淋浴區排水順暢不積水</li>
+              <li>對縫工整細膩，安裝乾濕分離拉門與浴櫃完工交付</li>
+            </ul>
           </div>
         </div>
 
+        <!-- 第6格：導流客戶去粉專看更多照片 -->
         <div class="project-card">
-          <div class="project-banner">
-            <span class="icon">🏡</span>
-            <div class="tag">老屋全室翻新拉皮</div>
-            <div class="sub">客製化老屋翻修</div>
+          <div class="project-fb-cover">
+            <span class="icon">📘</span>
+            <h4 style="font-size: 1.25rem; margin-bottom: 6px;">查看更多現場施工實績</h4>
+            <p style="font-size: 0.9rem; color: #dbeafe;">老屋翻修・外牆拉皮・灌漿・貼磚紀錄持續更新</p>
           </div>
           <div class="project-body">
-            <h4>老屋全室翻新｜防水抓漏與格局重塑</h4>
-            <p>客製化調整動線，全棟外牆防水拉皮、頂樓隔熱處理、全室泥作整平貼磚與水電更新。</p>
+            <div>
+              <h4>「霆柔工程行」Facebook 官方粉絲專頁</h4>
+              <p>想看更多高雄、台南各地的現場施工過程與完工案例照片，歡迎直接前往我們的 FB 粉專瀏覽最新動態！</p>
+            </div>
+            <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" class="btn btn-fb" style="width: 100%; margin-top: 8px;">前往 FB 粉專看更多照片</a>
           </div>
         </div>
-      </div>
-
-      <div style="text-align: center; margin-top: 36px;">
-        <a href="https://www.facebook.com/profile.php?id=100063887839308" target="_blank" rel="noopener noreferrer" class="btn btn-fb">📘 前往「霆柔工程行」Facebook 粉專瀏覽完整施工相簿</a>
       </div>
     </div>
   </section>
@@ -763,34 +864,32 @@
           </div>
         </div>
 
-        <!-- 右側線上預約表單 -->
+        <!-- 右側線上預約表單（一鍵複製預約內容並跳轉官方 LINE） -->
         <div id="booking-form" class="form-box">
-          <h3 style="margin-bottom: 16px; color: var(--primary);">線上預約免費場勘</h3>
-          <form action="https://formsubmit.co/uenchuenpin@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="【官網新預約】客戶預約免費丈量估價" />
-            <input type="hidden" name="_captcha" value="false" />
-            <div class="hidden-field">
-              <label>Don't fill this out if you're human: <input name="_honey" /></label>
-            </div>
+          <h3 style="margin-bottom: 12px; color: var(--primary);">一鍵預約免費場勘（直送官方 LINE）</h3>
+          <div class="line-booking-note">
+            💡 填寫下方資料並按下按鈕，系統會自動幫您整理好預約內容並<strong>直接開啟官方 LINE 視窗</strong>，貼上傳送即可與老闆一對一對話（也可直接傳現場照片估價）！
+          </div>
 
+          <form onsubmit="sendBookingToLine(event)">
             <div class="form-group">
               <label for="name">您的稱呼 *</label>
-              <input type="text" id="name" name="稱呼" required placeholder="例如：王先生 / 林小姐" />
+              <input type="text" id="name" required placeholder="例如：王先生 / 林小姐" />
             </div>
 
             <div class="form-group">
-              <label for="phone">聯絡電話或 LINE ID *</label>
-              <input type="text" id="phone" name="聯絡方式" required placeholder="例如：0912-345-678" />
+              <label for="phone">聯絡電話 *</label>
+              <input type="tel" id="phone" required placeholder="例如：0912-345-678" />
             </div>
 
             <div class="form-group">
               <label for="location">施工地點（區域）*</label>
-              <input type="text" id="location" name="施工地點" required placeholder="例如：高雄市茄萣區 / 台南市仁德區" />
+              <input type="text" id="location" required placeholder="例如：高雄市茄萣區 / 台南市仁德區" />
             </div>
 
             <div class="form-group">
               <label for="type">工程需求類型 *</label>
-              <select id="type" name="工程需求類型" required>
+              <select id="type" required>
                 <option value="新建透天厝（客製化規劃）">新建透天厝（客製化規劃）</option>
                 <option value="老屋全室翻修（客製化規劃）">老屋全室翻修（客製化規劃）</option>
                 <option value="專業泥作工程（砌磚/粉光/貼磚）">專業泥作工程（砌磚/粉光/貼磚）</option>
@@ -802,10 +901,10 @@
 
             <div class="form-group">
               <label for="desc">工程簡述（坪數、樓層高度、搬運數量或客製化需求）</label>
-              <textarea id="desc" name="工程簡述" rows="4" placeholder="請簡單說明您的施工或搬運需求，方便老闆提前為您評估..."></textarea>
+              <textarea id="desc" rows="3" placeholder="請簡單說明您的施工或搬運需求..."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">送出預約免費丈量與估價</button>
+            <button type="submit" class="btn btn-line" style="width: 100%; font-size: 1.05rem;">💬 複製預約資料並開啟官方 LINE 傳送</button>
           </form>
         </div>
       </div>
@@ -842,6 +941,31 @@
           document.getElementById('copyTip').innerText = '';
         }, 2500);
       });
+    }
+
+    function sendBookingToLine(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const location = document.getElementById('location').value.trim();
+      const type = document.getElementById('type').value;
+      const desc = document.getElementById('desc').value.trim() || '無';
+
+      const msg = `【官網預約免費場勘估價】
+• 稱呼：${name}
+• 電話：${phone}
+• 地點：${location}
+• 項目：${type}
+• 需求說明：${desc}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+
+      alert('已為您整理並複製預約資料！
+
+接下來將為您開啟「官方 LINE」，請在聊天室直接「貼上」並送出即可！');
+      window.open('https://lin.ee/9lUOh3A', '_blank', 'noopener,noreferrer');
     }
   </script>
 </body>
