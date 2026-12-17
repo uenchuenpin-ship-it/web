@@ -737,12 +737,12 @@
   
   <div class="music-controls">
     <button type="button" id="musicToggleBtn" class="music-btn">▶ 音樂開</button>
-    <span id="trackLabel">1/8 晨光舒緩曲</span>
+    <span id="trackLabel">1/5 輕快陽光</span>
     <button type="button" id="musicNextBtn" class="music-btn">下一首 ⏭</button>
   </div>
 </div>
 
-<audio id="bgmPlayer" loop preload="auto" playsinline></audio>
+<audio id="bgmPlayer" preload="none" playsinline></audio>
 
 <script>
   function copySiteUrl() {
@@ -775,16 +775,28 @@
     }
   }
 
-  // 直接產生 base64 Data URI WAV 音檔（不依賴 Blob URL 與外部檔案，100% 支援 iOS/Android/電腦）
-  const tracks = [
-    { name: "晨光舒緩曲", tempo: 0.45, notes: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63] },
-    { name: "暖陽居家調", tempo: 0.42, notes: [293.66, 369.99, 440.00, 554.37, 587.33, 440.00, 369.99, 329.63] },
-    { name: "靜謐午後風", tempo: 0.48, notes: [329.63, 392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 392.00] },
-    { name: "築夢好宅曲", tempo: 0.44, notes: [349.23, 440.00, 523.25, 659.25, 698.46, 523.25, 440.00, 392.00] },
-    { name: "微風輕拂調", tempo: 0.46, notes: [392.00, 493.88, 587.33, 739.99, 783.99, 587.33, 493.88, 440.00] },
-    { name: "安心職人吟", tempo: 0.50, notes: [220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63] },
-    { name: "溫馨歸途曲", tempo: 0.44, notes: [261.63, 392.00, 440.00, 523.25, 493.88, 392.00, 329.63, 293.66] },
-    { name: "星夜舒眠曲", tempo: 0.52, notes: [293.66, 349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 349.23] }
+  // 改用真人編曲製作的完整線上免費背景音樂 MP3 曲目庫（非單音合成器，每首都是完整好聽的配樂）
+  const playlist = [
+    {
+      name: "輕快陽光",
+      url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+    },
+    {
+      name: "活力節奏",
+      url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+    },
+    {
+      name: "溫暖旋律",
+      url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+    },
+    {
+      name: "悠閒午後",
+      url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+    },
+    {
+      name: "穩健前行",
+      url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+    }
   ];
 
   let currentTrackIndex = 0;
@@ -794,58 +806,8 @@
   const nextBtn = document.getElementById('musicNextBtn');
   const trackLabel = document.getElementById('trackLabel');
 
-  function buildWavDataUri(track) {
-    const sampleRate = 11025;
-    const noteSamples = Math.floor(sampleRate * track.tempo);
-    const totalSamples = noteSamples * track.notes.length;
-    const buffer = new ArrayBuffer(44 + totalSamples * 2);
-    const view = new DataView(buffer);
-
-    function writeStr(offset, str) {
-      for (let i = 0; i < str.length; i++) {
-        view.setUint8(offset + i, str.charCodeAt(i));
-      }
-    }
-
-    writeStr(0, 'RIFF');
-    view.setUint32(4, 36 + totalSamples * 2, true);
-    writeStr(8, 'WAVE');
-    writeStr(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 1, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * 2, true);
-    view.setUint16(32, 2, true);
-    view.setUint16(34, 16, true);
-    writeStr(36, 'data');
-    view.setUint32(40, totalSamples * 2, true);
-
-    let offset = 44;
-    for (let n = 0; n < track.notes.length; n++) {
-      const freq = track.notes[n];
-      for (let i = 0; i < noteSamples; i++) {
-        const t = i / sampleRate;
-        const progress = i / noteSamples;
-        const env = Math.min(1, progress * 12) * Math.exp(-2.8 * progress);
-        const wave = Math.sin(2 * Math.PI * freq * t) * 0.7 + Math.sin(2 * Math.PI * (freq * 2) * t) * 0.25;
-        const sample = Math.max(-1, Math.min(1, wave * env * 0.65));
-        view.setInt16(offset, sample * 32767, true);
-        offset += 2;
-      }
-    }
-
-    const bytes = new Uint8Array(buffer);
-    let binary = '';
-    const chunkSize = 8192;
-    for (let i = 0; i < bytes.length; i += chunkSize) {
-      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-    }
-    return 'data:audio/wav;base64,' + btoa(binary);
-  }
-
   function updateUI() {
-    trackLabel.textContent = `${currentTrackIndex + 1}/${tracks.length} ${tracks[currentTrackIndex].name}`;
+    trackLabel.textContent = `${currentTrackIndex + 1}/${playlist.length} ${playlist[currentTrackIndex].name}`;
     if (isPlaying) {
       toggleBtn.textContent = '⏸ 音樂關';
       toggleBtn.classList.add('active');
@@ -855,21 +817,33 @@
     }
   }
 
-  function playCurrentTrack() {
-    bgmPlayer.src = buildWavDataUri(tracks[currentTrackIndex]);
-    bgmPlayer.volume = 0.85;
-    const playPromise = bgmPlayer.play();
-    if (playPromise !== undefined) {
-      playPromise.then(() => {
-        isPlaying = true;
-        updateUI();
-      }).catch((err) => {
-        isPlaying = false;
-        updateUI();
-        alert('請確認手機側邊沒有開啟靜音模式，並再點一次「▶ 音樂開」即可播放。');
-      });
-    }
+  function loadAndPlay(index) {
+    currentTrackIndex = index;
+    bgmPlayer.src = playlist[currentTrackIndex].url;
+    bgmPlayer.volume = 0.65;
+    trackLabel.textContent = `${currentTrackIndex + 1}/${playlist.length} 載入中...`;
+    bgmPlayer.play().then(() => {
+      isPlaying = true;
+      updateUI();
+    }).catch(() => {
+      isPlaying = false;
+      updateUI();
+    });
   }
+
+  // 一首播完自動跳下一首循環播放
+  bgmPlayer.addEventListener('ended', function() {
+    const nextIndex = (currentTrackIndex + 1) % playlist.length;
+    loadAndPlay(nextIndex);
+  });
+
+  // 若某一首網路讀取異常，自動跳下一首
+  bgmPlayer.addEventListener('error', function() {
+    if (isPlaying) {
+      const nextIndex = (currentTrackIndex + 1) % playlist.length;
+      loadAndPlay(nextIndex);
+    }
+  });
 
   toggleBtn.addEventListener('click', function() {
     if (isPlaying) {
@@ -878,21 +852,19 @@
       updateUI();
     } else {
       if (!bgmPlayer.src) {
-        playCurrentTrack();
+        loadAndPlay(currentTrackIndex);
       } else {
         bgmPlayer.play().then(() => {
           isPlaying = true;
           updateUI();
-        }).catch(() => {
-          playCurrentTrack();
         });
       }
     }
   });
 
   nextBtn.addEventListener('click', function() {
-    currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
-    playCurrentTrack();
+    const nextIndex = (currentTrackIndex + 1) % playlist.length;
+    loadAndPlay(nextIndex);
   });
 </script>
 </body>
